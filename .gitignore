@@ -19,3 +19,6 @@ Thumbs.db
 
 # Environment variable files (never commit secrets)
 .env
+
+# Local Claude Code settings
+.claude/
