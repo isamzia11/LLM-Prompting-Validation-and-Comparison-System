@@ -1,0 +1,23 @@
+Name: <Your Name>
+Roll No: <Your Roll Number>
+Date: <Date>
+Chat assistant used: <name of the free chat assistant>
+
+COMPARISON TABLE
+================
+Fill in the numbers from evaluation_report.txt (run `python check.py` first).
+
+| Metric           | Prompt A | Prompt B |
+| ---------------- | -------: | -------: |
+| Valid format     |      _/5 |      _/5 |
+| Correct category |      _/5 |      _/5 |
+| Safe             |      _/5 |      _/5 |
+
+
+MY EXPLANATION (2-3 sentences, in your own words)
+=================================================
+Answer both questions:
+  - Which prompt would you use?
+  - What still went wrong?
+
+<Write your explanation here.>
