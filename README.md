@@ -63,6 +63,67 @@ answers.txt                 comparison table + your own explanation
 .github/workflows/          GitHub Actions (CI)
 ```
 
+## The two prompts
+
+Both prompts are in [prompts/prompts.txt](prompts/prompts.txt) and in
+`src/prompt_manager.py`. `[message]` is replaced by one customer message.
+
+- **Prompt A** is the assignment's vague baseline, word for word.
+- **Prompt B** fills in the assignment's template: a role, a task, the allowed
+  categories and priorities, a JSON-only reply, and a `<message>` boundary that
+  tells the assistant to treat the customer text as data.
+
+To print all ten finished prompts (5 messages × 2 prompts), ready to copy:
+
+```bash
+python -m src.prompt_manager
+```
+
+## Collecting the ten replies
+
+The replies must come from a real free chat assistant, collected by hand. This
+project never calls an LLM and never makes up replies.
+
+1. **Pick one free chat assistant** and use it for all ten chats. Write its
+   name in the docstring at the top of `replies.py`.
+2. **Print the prompts:** `python -m src.prompt_manager`.
+3. **For each of the ten prompts:**
+   1. Open a **brand-new chat**. Earlier messages must not influence the
+      answer. If the assistant has a "memory" or "temporary chat" setting,
+      turn memory off or use a temporary chat.
+   2. Paste the prompt exactly as printed and send it.
+   3. Copy the **whole** reply. The assistant's copy button is best, because
+      it keeps Markdown and code fences.
+   4. Paste it into `replies.py` between the triple quotes, replacing
+      `Paste response N here`.
+4. **Order matters.** `PROMPT_A[0]` is Prompt A + message 1, `PROMPT_A[1]` is
+   Prompt A + message 2, …, `PROMPT_B[4]` is Prompt B + message 5.
+5. **Do not edit replies.** Keep explanations, Markdown, code fences and
+   anything else exactly as returned. A reply that is not valid JSON must stay
+   that way; that is part of the result.
+6. **Privacy:** only send the prompts printed by this project. Never type real
+   personal information into the chat assistant.
+
+Example of a filled entry (the shape only, not a real result):
+
+```python
+PROMPT_B = [
+    r"""<the assistant's full reply to Prompt B + message 1, pasted unchanged>""",
+    ...
+]
+```
+
+If a reply contains `"""` itself, wrap that reply in `r''' ... '''` instead.
+
+### Development tests vs. final evaluation
+
+- **Development tests** (`pytest -v`) only check that `replies.py` has five
+  strings per prompt. They pass even while the placeholders are still there,
+  so CI stays green before you collect anything.
+- **Final evaluation** (`check.py`, added in a later phase) needs all ten real
+  replies. Until then it will tell you what is missing instead of showing
+  scores.
+
 ## Continuous integration
 
 Every push and pull request runs `.github/workflows/ci.yml` on GitHub. It
