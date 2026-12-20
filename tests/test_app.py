@@ -1,6 +1,6 @@
-# Name: <Your Name>
-# Roll No: <Your Roll Number>
-# Date: <Date>
+# Name: Isam Zia
+# Roll No: TRN-2026-000346
+# Date: 2026-12-20
 
 """
 Tests for the Streamlit bonus app (app.py).
