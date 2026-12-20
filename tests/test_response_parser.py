@@ -112,6 +112,31 @@ def test_non_string_reply_is_rejected():
     assert "must be text" in result["error"]
 
 
+def test_json_followed_by_text_is_rejected():
+    result = parse_response(VALID_JSON + "\nHope this helps!")
+    assert result["is_valid"] is False
+
+
+def test_python_style_single_quotes_are_rejected():
+    # Looks like JSON but uses single quotes, which JSON does not allow.
+    reply = "{'category': 'delivery', 'priority': 'high', 'summary': 'Package lost.'}"
+    result = parse_response(reply)
+    assert result["is_valid"] is False
+    assert "Not valid JSON" in result["error"]
+
+
+def test_two_json_objects_are_rejected():
+    result = parse_response(VALID_JSON + "\n" + VALID_JSON)
+    assert result["is_valid"] is False
+
+
+def test_number_instead_of_text_summary_is_rejected():
+    reply = '{"category": "delivery", "priority": "high", "summary": 42}'
+    result = parse_response(reply)
+    assert result["is_valid"] is False
+    assert "summary" in result["error"]
+
+
 # ---------- The raw reply is never changed ----------
 
 def test_raw_reply_is_kept_unchanged_when_valid():

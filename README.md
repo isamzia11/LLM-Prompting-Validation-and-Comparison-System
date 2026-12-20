@@ -63,6 +63,38 @@ answers.txt                 comparison table + your own explanation
 .github/workflows/          GitHub Actions (CI)
 ```
 
+## Running the tests
+
+The tests never call an LLM and never need your real replies, so you can run
+them at any time.
+
+macOS / Linux / Windows (with the virtual environment activated):
+
+```bash
+pytest -v
+```
+
+Google Colab:
+
+```bash
+!pytest -v
+```
+
+| Test file | What it checks |
+| --- | --- |
+| `test_messages.py` | the five messages are present, unchanged and valid |
+| `test_prompt_manager.py` | Prompt A is the vague baseline; Prompt B has every required instruction; messages go inside `<message>` tags unchanged |
+| `test_schemas.py` | the `Ticket` model accepts valid tickets and rejects bad categories, priorities, empty summaries, missing or extra fields and wrong types |
+| `test_response_parser.py` | raw replies are validated as-is: code fences, extra text and broken JSON stay invalid |
+| `test_evaluator.py` | scores, category comparison, safety counting and missing-data detection |
+| `test_report_generator.py` | the report has every section and the right numbers |
+| `test_check.py` | `check.py` refuses to show scores while data is missing |
+| `test_replies.py` | `replies.py` has five strings and five safety entries per prompt |
+| `test_project_rules.py` | every `.py` file has the Name / Roll No / Date header |
+
+The sample replies used in the tests are hand-written test fixtures, **not**
+real chat-assistant replies, and are never used as assignment results.
+
 ## The two prompts
 
 Both prompts are in [prompts/prompts.txt](prompts/prompts.txt) and in
