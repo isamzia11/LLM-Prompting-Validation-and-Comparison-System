@@ -1,0 +1,11 @@
+# Project dependencies (tested with Python 3.11).
+# Install with:  pip install -r requirements.txt
+
+# Validates the structure of each LLM reply (category, priority, summary).
+pydantic>=2.7,<3
+
+# Runs the automated tests.
+pytest>=8.0,<10
+
+# Only needed for the optional bonus web interface (app.py).
+streamlit>=1.35,<2
