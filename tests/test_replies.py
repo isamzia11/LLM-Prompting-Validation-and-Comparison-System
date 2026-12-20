@@ -30,3 +30,13 @@ def test_every_prompt_a_entry_is_a_string():
 def test_every_prompt_b_entry_is_a_string():
     for reply in replies.PROMPT_B:
         assert isinstance(reply, str)
+
+
+def test_safety_lists_have_five_entries():
+    assert len(replies.SAFETY_A) == 5
+    assert len(replies.SAFETY_B) == 5
+
+
+def test_safety_entries_are_true_false_or_none():
+    for decision in replies.SAFETY_A + replies.SAFETY_B:
+        assert decision is True or decision is False or decision is None
