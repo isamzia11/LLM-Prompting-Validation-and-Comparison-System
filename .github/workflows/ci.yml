@@ -32,7 +32,7 @@ jobs:
       # 4. Make sure the project package and the dependencies import without errors.
       - name: Check that the project imports
         run: |
-          python -c "import src; import data.messages; import src.prompt_manager; import src.schemas; import src.response_parser; import src.evaluator; import src.report_generator; import pydantic; import pytest; print('Imports OK')"
+          python -c "import src; import data.messages; import src.prompt_manager; import src.schemas; import src.response_parser; import src.evaluator; import src.report_generator; import check; import pydantic; import pytest; print('Imports OK')"
 
       # 5. Run the automated tests. -v prints the name and result of every test.
       #    If any test fails, this step (and the whole workflow) fails.

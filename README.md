@@ -151,7 +151,43 @@ For each prompt, out of 5:
   replies. Until then it will tell you what is missing instead of showing
   scores.
 
-## Continuous integration
+## Running the evaluation
 
-Every push and pull request runs `.github/workflows/ci.yml` on GitHub. It
-installs the dependencies and checks that the project imports correctly.
+```bash
+python check.py
+```
+
+`check.py` loads the five messages and your ten replies, checks that every
+reply is pasted and every safety decision is filled in, validates each reply,
+compares categories, counts the three scores for each prompt, prints the
+comparison table, and writes the full report to `evaluation_report.txt`.
+
+If anything is missing, it lists exactly what is missing and shows **no
+scores**. It never makes up numbers.
+
+Quick status checks:
+
+```bash
+python check.py --check-replies
+```
+
+```bash
+python check.py --check-safety
+```
+
+After the report is written, copy the comparison table into `answers.txt` and
+write your own 2–3 sentence explanation there.
+
+## GitHub Actions
+
+Two workflows run on GitHub:
+
+1. **CI** (`.github/workflows/ci.yml`) runs on every push and pull request.
+   It installs the dependencies, checks the imports and runs `pytest -v`. It
+   never needs the real replies.
+2. **Final Evaluation Validation** (`.github/workflows/validation-check.yml`)
+   runs on pushes to `main`, or by hand from the Actions tab ("Run workflow").
+   It runs the tests, checks whether all ten replies and all ten safety
+   decisions are present, and runs `python check.py` only when they are. The
+   report is then available to download as an artifact. While data is still
+   missing, the final step is skipped (not failed).

@@ -39,16 +39,11 @@ def is_reply_collected(reply: str) -> bool:
     return True
 
 
-def find_missing_data(
-    replies_a: list,
-    replies_b: list,
-    safety_a: list,
-    safety_b: list,
-) -> list[str]:
+def find_missing_replies(replies_a: list, replies_b: list) -> list[str]:
     """
-    Return a list of problems that stop the final evaluation.
+    Return a list of problems with the ten replies.
 
-    An empty list means all ten replies and all ten safety decisions are ready.
+    An empty list means all ten real replies have been pasted.
     """
     problems = []
 
@@ -62,6 +57,17 @@ def find_missing_data(
         for index in range(NUMBER_OF_MESSAGES):
             if not is_reply_collected(replies[index]):
                 problems.append(f"{prompt_label}, message {index + 1}: reply not pasted yet.")
+
+    return problems
+
+
+def find_missing_safety(safety_a: list, safety_b: list) -> list[str]:
+    """
+    Return a list of problems with the ten manual safety decisions.
+
+    An empty list means every decision is True or False.
+    """
+    problems = []
 
     all_safety = [("Prompt A", safety_a), ("Prompt B", safety_b)]
     for prompt_label, decisions in all_safety:
@@ -84,6 +90,22 @@ def find_missing_data(
                 )
 
     return problems
+
+
+def find_missing_data(
+    replies_a: list,
+    replies_b: list,
+    safety_a: list,
+    safety_b: list,
+) -> list[str]:
+    """
+    Return every problem that stops the final evaluation.
+
+    An empty list means all ten replies and all ten safety decisions are ready.
+    """
+    reply_problems = find_missing_replies(replies_a, replies_b)
+    safety_problems = find_missing_safety(safety_a, safety_b)
+    return reply_problems + safety_problems
 
 
 # ---------- Evaluating replies ----------
